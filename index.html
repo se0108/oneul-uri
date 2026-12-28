@@ -48,3 +48,1344 @@
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 19px; letter-spacing: -0.3px; }
     .brand-dot {
       width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, #ffd6c9, #ff9f97);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; box-shadow: 0 2px 6px rgba(232,111,104,0.2);
+    }
+    .icon-btn {
+      border: 1px solid var(--line); background: #fff; color: var(--text);
+      border-radius: 10px; padding: 6px 10px; font-size: 14px; cursor: pointer;
+    }
+    .container { max-width: 520px; margin: 0 auto; padding: 12px 14px 20px; }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 14px; box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .wrap { flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .small { font-size: 12px; }
+    .btn {
+      border: none; border-radius: 12px; padding: 9px 14px; font-size: 14px; font-weight: 600;
+      cursor: pointer; background: var(--primary); color: #fff;
+    }
+    .btn.secondary { background: var(--soft); color: var(--primary-dark); }
+    .btn.ghost { background: #fff; color: var(--text); border: 1px solid var(--line); }
+    .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: var(--soft); color: var(--primary-dark);
+    }
+    .chip.amber { background: var(--amber-soft); color: #b45309; }
+    .chip.gray { background: #f3efef; color: #665b5b; }
+    .seg {
+      display: flex; background: #f4eae6; border-radius: 12px; padding: 3px; gap: 3px; margin-bottom: 12px;
+    }
+    .seg button {
+      flex: 1; border: none; background: transparent; padding: 8px; border-radius: 9px;
+      font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .seg button.active { background: #fff; color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+
+    /* On This Day */
+    .otd-banner {
+      background: linear-gradient(90deg, #fff1eb, #fff7e6);
+      border: 1px solid #f7d9cf; border-radius: 12px;
+      padding: 9px 12px; margin-bottom: 10px; font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+    }
+
+    /* Calendar */
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .cal-title { font-weight: 800; font-size: 17px; }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; touch-action: pan-y; }
+    .cal-cell {
+      position: relative; aspect-ratio: 1 / 0.86; border-radius: 10px;
+      background: #faf5f3; border: 1px solid transparent; overflow: hidden;
+      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; padding: 4px;
+    }
+    @media (min-width: 600px) { .cal-cell { aspect-ratio: 1 / 0.72; } }
+    .cal-cell.empty { background: transparent; cursor: default; }
+    .cal-cell.today { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+    .cal-cell.planned { background: var(--amber-soft); border: 1px dashed #f5b942; }
+    .cal-cell img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
+    }
+    .cal-cell.fit img { object-fit: contain; background: #1f1a1a; }
+    .cal-num {
+      position: relative; z-index: 1; font-size: 11px; font-weight: 700;
+      width: 18px; height: 18px; border-radius: 99px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .cal-cell.has-photo .cal-num { background: rgba(0,0,0,0.48); color: #fff; }
+    .cal-badge {
+      position: relative; z-index: 1; font-size: 9px; font-weight: 700;
+      background: rgba(245, 158, 11, 0.92); color: #fff; border-radius: 4px;
+      padding: 1px 3px; align-self: flex-start; max-width: 100%;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .cal-dot-anniv {
+      position: relative; z-index: 1; font-size: 9px; color: var(--primary-dark); font-weight: 700;
+      background: rgba(255,255,255,0.88); border-radius: 4px; padding: 0 3px; align-self: flex-end;
+    }
+
+    /* Record List */
+    .rec-item { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .rec-item:last-child { border-bottom: none; }
+    .rec-thumb { width: 54px; height: 54px; border-radius: 10px; background: var(--soft); object-fit: cover; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+
+    /* Course & Timeline */
+    .course-card { cursor: pointer; transition: transform 0.12s; }
+    .course-card:active { transform: scale(0.99); }
+    .discount-box {
+      background: var(--amber-soft); border: 1px solid #f7d992; border-radius: 10px;
+      padding: 7px 10px; font-size: 12px; color: #92400e; margin-top: 6px;
+    }
+    .tl-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .tl-item:last-child { border-bottom: none; }
+    .tl-time { min-width: 48px; font-size: 12px; font-weight: 700; color: var(--primary-dark); }
+
+    /* Bottom Tab Bar */
+    .tabbar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
+      display: flex; padding: 6px 8px calc(6px + var(--safe-bottom));
+    }
+    .tabbar button {
+      flex: 1; border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 600; cursor: pointer; position: relative; padding: 4px 0;
+    }
+    .tabbar button.active { color: var(--primary); }
+    .tabbar .ticon { font-size: 20px; line-height: 1.1; }
+    .badge-dot {
+      position: absolute; top: 2px; right: calc(50% - 16px);
+      width: 7px; height: 7px; border-radius: 50%; background: #ef4444;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.42);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: 20px 20px 0 0; padding: 16px 16px calc(20px + var(--safe-bottom));
+    }
+    @media (min-width: 600px) { .modal { border-radius: 20px; } }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field textarea, .field select {
+      width: 100%; border: 1px solid var(--line); border-radius: 10px;
+      padding: 9px 11px; background: #fffdfb; outline: none;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--primary); }
+    details.accordion { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; }
+    details.accordion summary { font-weight: 700; font-size: 14px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .progress { height: 7px; border-radius: 99px; background: #f3e6e2; overflow: hidden; margin: 6px 0; }
+    .progress > div { height: 100%; background: var(--primary); transition: width 0.2s; }
+    .svg-map { width: 100%; max-width: 300px; display: block; margin: 0 auto; }
+    .recap-preview { width: 100%; border-radius: 12px; border: 1px solid var(--line); margin: 10px 0; }
+    .toast {
+      position: fixed; bottom: calc(80px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+      background: rgba(45,36,36,0.92); color: #fff; padding: 8px 14px; border-radius: 999px;
+      font-size: 13px; z-index: 90; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-dot">🧡</span>
+      <span>오늘도우리</span>
+    </div>
+    <div class="row">
+      <button class="icon-btn" id="openSearchBtn" aria-label="검색">🔍</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: CALENDAR -->
+    <section id="tab-calendar">
+      <div id="otdContainer"></div>
+
+      <div class="card" style="padding:12px;">
+        <div class="cal-head">
+          <div class="row" style="gap:6px;">
+            <button class="btn ghost sm" id="prevMonthBtn">‹</button>
+            <div class="cal-title" id="calTitle">2026년 12월</div>
+            <button class="btn ghost sm" id="nextMonthBtn">›</button>
+          </div>
+          <div class="row" style="gap:5px;">
+            <button class="btn secondary sm" id="todayBtn">오늘</button>
+            <button class="btn ghost sm" id="fitToggleBtn">Fill</button>
+          </div>
+        </div>
+        <div class="cal-weekdays">
+          <div style="color:#e86f68;">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div style="color:#5b8def;">토</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="row" style="margin-top:10px;">
+          <span class="muted small" id="calSummaryText">이달의 기록</span>
+          <button class="btn secondary sm" id="openRecapBtn">📸 결산 이미지 저장</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="margin-bottom:6px;">
+          <strong style="font-size:15px;">이달의 기록</strong>
+          <button class="btn sm" id="addRecordBtn">+ 기록 추가</button>
+        </div>
+        <div id="monthRecordList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PLACES -->
+    <section id="tab-places" class="hidden">
+      <div id="placesListView">
+        <div class="row" style="margin-bottom:10px;">
+          <div class="seg" style="flex:1; margin:0;">
+            <button id="placeSegPlanned" class="active">갈 곳</button>
+            <button id="placeSegDone">갔던 곳</button>
+          </div>
+          <button class="btn ghost sm" id="toggleMapBtn">🗺 지도</button>
+          <button class="btn sm" id="addCourseBtn">+ 코스</button>
+        </div>
+
+        <div id="koreaMapCard" class="card hidden">
+          <div class="row" style="margin-bottom:6px;">
+            <strong style="font-size:14px;">우리의 발자국 지도</strong>
+            <span class="small muted">🧡 갔던 곳 · 🟡 갈 곳</span>
+          </div>
+          <svg class="svg-map" viewBox="0 0 260 320" id="koreaMapSvg">
+            <path d="M98,28 L128,22 L152,36 L176,58 L192,98 L206,142 L202,188 L190,226 L166,246 L140,256 L114,258 L88,248 L72,226 L70,188 L64,148 L72,108 L82,68 Z" fill="#fff2ec" stroke="#e9c8be" stroke-width="2" />
+            <ellipse cx="102" cy="292" rx="22" ry="11" fill="#fff2ec" stroke="#e9c8be" stroke-width="2" />
+            <g id="mapPins"></g>
+          </svg>
+        </div>
+
+        <!-- Collapsible Wish Bucketlist -->
+        <details class="accordion" id="wishAccordion">
+          <summary>✨ 위시 버킷리스트 <span class="muted small" id="wishCountText">0</span></summary>
+          <div style="margin-top:10px;">
+            <div class="row" style="gap:6px; margin-bottom:8px;">
+              <select id="wishCat" style="width:94px; padding:7px; border-radius:9px; border:1px solid var(--line);">
+                <option value="가볼 곳">가볼 곳</option>
+                <option value="먹을 것">먹을 것</option>
+                <option value="볼 것">볼 것</option>
+              </select>
+              <input id="wishInput" placeholder="예: 강릉 초당순두부, 심야영화" style="flex:1; padding:7px 9px; border-radius:9px; border:1px solid var(--line);" />
+              <button class="btn sm" id="addWishBtn">추가</button>
+            </div>
+            <div id="wishList"></div>
+          </div>
+        </details>
+
+        <div id="courseListContainer"></div>
+      </div>
+
+      <!-- Course Detail View -->
+      <div id="courseDetailView" class="hidden">
+        <div class="row" style="margin-bottom:8px;">
+          <button class="btn ghost sm" id="backToPlacesBtn">‹ 목록</button>
+          <div class="row" style="gap:6px;">
+            <button class="btn secondary sm hidden" id="quickVoucherBtn">🎫 0</button>
+            <button class="btn sm" id="toggleCourseStatusBtn">완료로 옮기기</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="row">
+            <div>
+              <span class="chip" id="cdTypeChip">여행</span>
+              <span class="chip amber" id="cdRegionChip">동해</span>
+            </div>
+            <button class="btn ghost sm" id="deleteCourseBtn" style="color:#dc2626;">삭제</button>
+          </div>
+          <h2 id="cdTitle" style="margin:8px 0 4px; font-size:19px;"></h2>
+          <div class="muted small" id="cdDate"></div>
+        </div>
+
+        <div class="seg" id="cdSubTabs">
+          <button data-sub="timeline" class="active">코스</button>
+          <button data-sub="budget">예산</button>
+          <button data-sub="pack">준비물</button>
+          <button data-sub="memo">예약·메모</button>
+        </div>
+
+        <div id="cdPanel-timeline" class="card">
+          <div class="row" style="margin-bottom:8px;">
+            <strong style="font-size:14px;">타임라인</strong>
+            <button class="btn sm" id="addTimelineBtn">+ 일정</button>
+          </div>
+          <div id="cdTimelineList"></div>
+        </div>
+
+        <div id="cdPanel-budget" class="card hidden">
+          <div class="row" style="margin-bottom:8px;">
+            <strong style="font-size:14px;">예산 내역</strong>
+            <button class="btn sm" id="addBudgetBtn">+ 항목</button>
+          </div>
+          <div id="cdBudgetSummary" style="margin-bottom:10px;"></div>
+          <div id="cdBudgetList"></div>
+        </div>
+
+        <div id="cdPanel-pack" class="card hidden">
+          <div class="row" style="margin-bottom:6px;">
+            <strong style="font-size:14px;">준비물 체크리스트</strong>
+            <div class="row" style="gap:4px;">
+              <button class="btn secondary sm" id="packPresetBtn">+ 기본템플릿</button>
+              <button class="btn sm" id="addPackBtn">+ 추가</button>
+            </div>
+          </div>
+          <div class="progress"><div id="packProgress" style="width:0%;"></div></div>
+          <div class="muted small" id="packProgressText" style="margin-bottom:8px;">0/0 완료</div>
+          <div id="cdPackList"></div>
+        </div>
+
+        <div id="cdPanel-memo" class="card hidden">
+          <div class="row" style="margin-bottom:8px;">
+            <strong style="font-size:14px;">🎫 예약자료 · 바우처</strong>
+            <button class="btn sm" id="addVoucherBtn">+ 추가</button>
+          </div>
+          <div id="cdVoucherList" style="margin-bottom:12px;"></div>
+
+          <div id="lodgingSection">
+            <div class="row" style="margin-bottom:6px;">
+              <strong style="font-size:14px;">🏨 숙소 후보</strong>
+              <button class="btn secondary sm" id="addLodgingBtn">+ 후보</button>
+            </div>
+            <div id="cdLodgingList" style="margin-bottom:12px;"></div>
+          </div>
+
+          <div class="field">
+            <label>메모</label>
+            <textarea id="cdMemoInput" rows="4" placeholder="자유롭게 메모하세요 (자동 저장)"></textarea>
+          </div>
+          <button class="btn secondary sm" id="registerDdayFromCourseBtn">📌 디데이 위젯에 등록</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: D-DAY -->
+    <section id="tab-dday" class="hidden">
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;">
+          <strong style="font-size:15px;">우리의 기념일</strong>
+          <label class="small muted" style="display:flex; align-items:center; gap:4px;">
+            <input type="checkbox" id="countFromOneChk" /> 당일 1일 기준
+          </label>
+        </div>
+        <div class="row" style="gap:8px;">
+          <input type="date" id="startDateInput" style="flex:1; padding:8px; border:1px solid var(--line); border-radius:10px;" />
+          <div id="loveDaysBadge" class="chip" style="font-size:14px; padding:7px 12px;">D+1</div>
+        </div>
+        <div id="autoAnnivList" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;">
+          <strong style="font-size:15px;">등록된 디데이</strong>
+          <button class="btn sm" id="addDdayBtn">+ 디데이</button>
+        </div>
+        <div id="ddayList"></div>
+      </div>
+
+      <details class="accordion">
+        <summary>📱 잠금화면 위젯 설정하기 <span>▾</span></summary>
+        <div style="margin-top:10px;">
+          <p class="muted small" style="margin-top:0;">별표(★) 대표 디데이를 아이폰 잠금화면에 띄울 수 있습니다.</p>
+          <div class="row" style="gap:6px; flex-wrap:wrap;">
+            <button class="btn secondary sm" id="copyScriptableBtn">Scriptable 코드 복사</button>
+            <button class="btn ghost sm" id="downloadIcsBtn">캘린더(.ics) 내보내기</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;">
+          <strong style="font-size:14px;">누적 요약</strong>
+          <span id="backupWarnBadge" class="chip amber hidden">백업 권장</span>
+        </div>
+        <div id="summaryLine" class="muted" style="margin-bottom:10px;"></div>
+        <div class="row" style="gap:6px; flex-wrap:wrap;">
+          <button class="btn secondary sm" id="exportJsonBtn">JSON 백업 (사진 포함)</button>
+          <button class="btn ghost sm" id="importJsonBtn">백업 불러오기</button>
+          <input type="file" id="importJsonFile" accept="application/json" class="hidden" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button data-tab="calendar" class="active"><span class="ticon">📅</span><span>캘린더</span></button>
+    <button data-tab="places"><span class="ticon">📍</span><span>장소</span></button>
+    <button data-tab="dday"><span class="ticon">💗</span><span>디데이</span><span id="ddayBackupDot" class="badge-dot hidden"></span></button>
+  </nav>
+
+  <!-- Modal Root -->
+  <div id="modalRoot" class="modal-backdrop hidden"></div>
+  <div id="toastEl" class="toast hidden"></div>
+
+  <script>
+    // ---- PWA Setup ----
+    (function setupPWA(){
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe7dc"/><stop offset="100%" stop-color="#ffc9be"/></linearGradient></defs>
+        <rect width="180" height="180" fill="url(#g)"/>
+        <rect x="38" y="42" width="104" height="98" rx="18" fill="#ffffff"/>
+        <rect x="38" y="42" width="104" height="24" rx="12" fill="#ffe1d6"/>
+        <rect x="58" y="32" width="10" height="22" rx="5" fill="#fff"/>
+        <rect x="112" y="32" width="10" height="22" rx="5" fill="#fff"/>
+        <circle cx="72" cy="96" r="14" fill="#ffe8dc" stroke="#7d5a50" stroke-width="2"/>
+        <circle cx="108" cy="96" r="14" fill="#ffe8dc" stroke="#7d5a50" stroke-width="2"/>
+        <path d="M90 73 C88 68 81 68 81 74 C81 79 90 84 90 84 C90 84 99 79 99 74 C99 68 92 68 90 73 Z" fill="#f16667"/>
+        <text x="90" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#7d5a50" font-family="sans-serif">♥ 12 ♥</text>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+      document.getElementById('appleIcon').href = iconUrl;
+      const manifest = {
+        name: "오늘도우리", short_name: "오늘도우리", display: "standalone",
+        background_color: "#fff9f6", theme_color: "#fff6f2", start_url: ".",
+        icons: [{ src: iconUrl, sizes: "180x180", type: "image/svg+xml" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      document.getElementById('manifestLink').href = URL.createObjectURL(blob);
+    })();
+
+    // ---- IndexedDB Helper for Photos & Vouchers ----
+    const IDB_NAME = 'oneul_uri_media_v1';
+    const IDB_STORE = 'media';
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function idbPut(key, val) {
+      const db = await openIDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(val, key);
+        tx.oncomplete = () => res();
+        tx.onerror = () => rej(tx.error);
+      });
+    }
+    async function idbGet(key) {
+      const db = await openIDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const r = tx.objectStore(IDB_STORE).get(key);
+        r.onsuccess = () => res(r.result || null);
+        r.onerror = () => rej(r.error);
+      });
+    }
+    async function idbGetAll() {
+      const db = await openIDB();
+      return new Promise((res, rej) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const store = tx.objectStore(IDB_STORE);
+        const out = {};
+        const req = store.openCursor();
+        req.onsuccess = (e) => {
+          const cur = e.target.result;
+          if (cur) { out[cur.key] = cur.value; cur.continue(); }
+          else res(out);
+        };
+        req.onerror = () => rej(req.error);
+      });
+    }
+
+    // ---- Default State ----
+    const STORAGE_KEY = 'couple_date_log_v2';
+    const DEFAULT_STATE = {
+      settings: { startDate: '2026-12-25', countFromOne: true, fitMode: 'cover', mapApp: 'naver', lastBackupAt: null },
+      records: [],
+      ddays: [
+        { id: 'dd1', title: '동해 해돋이 여행', date: '2026-12-31', star: true, repeat: false }
+      ],
+      wishes: [
+        { id: 'w1', cat: '먹을 것', text: '동해 묵호 어시장 회 한 접시' },
+        { id: 'w2', cat: '가볼 곳', text: '서울숲 피크닉' }
+      ],
+      recapComments: {},
+      recapQuestions: [
+        '이번 달 가장 기억에 남는 순간은?',
+        '다음 달에 꼭 같이 가보고 싶은 곳은?',
+        '서로에게 고마웠던 작은 일 한 가지는?'
+      ],
+      courses: [
+        {
+          id: 'c_donghae',
+          title: '동해 해돋이 1박 2일',
+          type: '여행',
+          region: '동해',
+          date: '2026-12-31',
+          endDate: '2027-01-01',
+          status: 'planned',
+          memo: '핫팩, 따뜻한 음료, 보조배터리 챙기기. 여유로운 동선으로 이동하기.',
+          timeline: [
+            { id: 't1', day: '1일차', time: '10:30', place: '동해역 도착', note: 'KTX 하차 후 짐 보관/이동', discount: 'KTX 사전예매·청년할인 확인', done: false },
+            { id: 't2', day: '1일차', time: '13:30', place: '도째비골 스카이밸리', note: '바다 전망 산책', discount: '온라인 사전 예매 할인 체크', done: false },
+            { id: 't3', day: '1일차', time: '18:00', place: '묵호항 저녁', note: '따뜻한 국물·해산물', discount: '', done: false },
+            { id: 't4', day: '2일차', time: '07:20', place: '추암 촛대바위 일출', note: '방한 완벽 준비', discount: '', done: false },
+            { id: 't5', day: '2일차', time: '11:00', place: '무릉별유천지', note: '에메랄드빛 호수 사진', discount: '입장권·체험권 통합 할인 확인', done: false }
+          ],
+          budget: [
+            { id: 'b1', item: 'KTX 왕복 (2인)', price: 125200, discType: 'pct', discVal: 10 },
+            { id: 'b2', item: '숙소 1박', price: 120000, discType: 'amt', discVal: 0 },
+            { id: 'b3', item: '식사·카페', price: 110000, discType: 'amt', discVal: 0 },
+            { id: 'b4', item: '도째비골·무릉별유천지', price: 24000, discType: 'amt', discVal: 0 }
+          ],
+          pack: [
+            { id: 'p1', text: '핫팩 넉넉히', done: false },
+            { id: 'p2', text: '장갑·목도리·비니', done: false },
+            { id: 'p3', text: '보온병(따뜻한 음료)', done: false },
+            { id: 'p4', text: '보조배터리·충전기', done: false },
+            { id: 'p5', text: '세면도구·스킨케어', done: false }
+          ],
+          lodgings: [
+            { id: 'l1', name: '호텔 코코 동해', note: '무료 취소·조식 여부 확인', selected: false },
+            { id: 'l2', name: '엘리시안 호텔 동해', note: '해안 접근성·주차 확인', selected: false }
+          ],
+          vouchers: []
+        },
+        {
+          id: 'c_seongsu',
+          title: '성수·서울숲 주말 데이트',
+          type: '당일치기',
+          region: '서울',
+          date: '2027-01-10',
+          endDate: '2027-01-10',
+          status: 'planned',
+          memo: '',
+          timeline: [
+            { id: 'st1', day: '당일', time: '12:00', place: '성수 브런치 카페', note: '웨이팅 체크', discount: '네이버 예약 알림받기 쿠폰 확인', done: false },
+            { id: 'st2', day: '당일', time: '14:30', place: '서울숲 산책', note: '사진 찍기', discount: '', done: false }
+          ],
+          budget: [{ id: 'sb1', item: '브런치·커피', price: 45000, discType: 'amt', discVal: 0 }],
+          pack: [{ id: 'sp1', text: '보조배터리', done: false }],
+          lodgings: [],
+          vouchers: []
+        },
+        {
+          id: 'c_seochon',
+          title: '서촌·경복궁 나들이',
+          type: '당일치기',
+          region: '서울',
+          date: '2026-12-20',
+          endDate: '2026-12-20',
+          status: 'done',
+          memo: '분위기 좋았던 첫 산책 코스',
+          timeline: [{ id: 'sc1', day: '당일', time: '14:00', place: '서촌 카페거리', note: '사진 촬영', discount: '', done: true }],
+          budget: [{ id: 'scb1', item: '카페·간식', price: 28000, discType: 'amt', discVal: 0 }],
+          pack: [],
+          lodgings: [],
+          vouchers: []
+        }
+      ]
+    };
+
+    const REGION_COORDS = {
+      '서울': [108, 72], '인천': [88, 76], '경기': [120, 88], '강원': [156, 68],
+      '속초': [174, 58], '강릉': [182, 82], '동해': [190, 102], '충북': [136, 128],
+      '충남': [102, 134], '대전': [122, 146], '전북': [112, 178], '전남': [102, 224],
+      '광주': [104, 210], '대구': [162, 176], '경북': [168, 144], '부산': [182, 216],
+      '거제': [156, 238], '경남': [150, 212], '제주': [102, 292]
+    };
+
+    let state = loadState();
+    let curYear = 2026, curMonth = 11; // 0-indexed -> Dec 2026
+    let placeTab = 'planned';
+    let activeCourseId = null;
+    let activeCourseSub = 'timeline';
+    let photoCache = {}; // id -> dataURL
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_STATE), ...parsed, settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) } };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      checkBackupReminder();
+    }
+    function uid(p='id') { return p + '_' + Math.random().toString(36).slice(2, 9); }
+    function toast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.add('hidden'), 1900);
+    }
+    function fmtWon(n) { return (Number(n)||0).toLocaleString('ko-KR') + '원'; }
+    function toYMD(d) {
+      const y = d.getFullYear(), m = String(d.getMonth()+1).padStart(2,'0'), day = String(d.getDate()).padStart(2,'0');
+      return `${y}-${m}-${day}`;
+    }
+    function diffDays(targetYMD, countFromOne = false) {
+      const now = new Date(); now.setHours(0,0,0,0);
+      const t = new Date(targetYMD + 'T00:00:00');
+      const d = Math.round((t - now) / 86400000);
+      if (d === 0) return countFromOne ? 'D+1' : 'D-DAY';
+      return d > 0 ? `D-${d}` : `D+${Math.abs(d) + (countFromOne ? 1 : 0)}`;
+    }
+    function resizeImage(file, maxW = 1000, quality = 0.78) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    function openMap(place) {
+      const q = encodeURIComponent(place);
+      const app = state.settings.mapApp || 'naver';
+      const url = app === 'kakao' ? `https://map.kakao.com/link/search/${q}` :
+                  app === 'apple' ? `https://maps.apple.com/?q=${q}` :
+                  `https://map.naver.com/p/search/${q}`;
+      window.open(url, '_blank');
+    }
+
+    async function hydratePhotos() {
+      for (const r of state.records) {
+        if (r.photoKey && !photoCache[r.photoKey]) {
+          const data = await idbGet(r.photoKey);
+          if (data) photoCache[r.photoKey] = data;
+        }
+      }
+      renderCalendar();
+      renderMonthRecords();
+    }
+
+    // ---- Navigation ----
+    document.querySelectorAll('.tabbar button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.tab;
+        document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('active', b === btn));
+        ['calendar','places','dday'].forEach(k => document.getElementById('tab-' + k).classList.toggle('hidden', k !== t));
+        if (t === 'calendar') { renderCalendar(); renderMonthRecords(); }
+        if (t === 'places') { activeCourseId = null; renderPlaces(); }
+        if (t === 'dday') renderDdays();
+      });
+    });
+
+    // ---- Calendar Rendering ----
+    function getAutoAnnivs() {
+      const start = state.settings.startDate;
+      if (!start) return [];
+      const base = new Date(start + 'T00:00:00');
+      const offset = state.settings.countFromOne ? -1 : 0;
+      const out = [];
+      [100,200,300,500,1000,1500,2000].forEach(days => {
+        const d = new Date(base); d.setDate(d.getDate() + days + offset);
+        out.push({ title: `${days}일`, date: toYMD(d), isAuto: true });
+      });
+      for (let y = 1; y <= 10; y++) {
+        const d = new Date(base); d.setFullYear(d.getFullYear() + y);
+        out.push({ title: `${y}주년`, date: toYMD(d), isAuto: true });
+      }
+      return out;
+    }
+
+    function renderOTD() {
+      const box = document.getElementById('otdContainer');
+      const today = new Date();
+      const targets = [
+        { label: '1개월 전 오늘', d: new Date(today.getFullYear(), today.getMonth()-1, today.getDate()) },
+        { label: '100일 전 오늘', d: new Date(today.getFullYear(), today.getMonth(), today.getDate()-100) },
+        { label: '1년 전 오늘', d: new Date(today.getFullYear()-1, today.getMonth(), today.getDate()) }
+      ];
+      const found = targets.map(t => {
+        const ymd = toYMD(t.d);
+        const rec = state.records.find(r => r.date === ymd);
+        return rec ? { label: t.label, rec } : null;
+      }).filter(Boolean);
+      if (!found.length) { box.innerHTML = ''; return; }
+      const f = found[0];
+      box.innerHTML = `<div class="otd-banner" onclick="openRecordModal('${f.rec.date}','${f.rec.id}')">
+        <span>🕰 <b>${f.label}</b>: ${f.rec.title || '그날의 기록'}</span><span class="muted small">보기 ›</span>
+      </div>`;
+    }
+
+    function renderCalendar() {
+      renderOTD();
+      document.getElementById('calTitle').textContent = `${curYear}년 ${curMonth + 1}월`;
+      document.getElementById('fitToggleBtn').textContent = state.settings.fitMode === 'contain' ? 'Fit' : 'Fill';
+      const grid = document.getElementById('calGrid');
+      grid.innerHTML = '';
+      const firstDay = new Date(curYear, curMonth, 1).getDay();
+      const lastDate = new Date(curYear, curMonth + 1, 0).getDate();
+      const todayYMD = toYMD(new Date());
+      const annivs = [...getAutoAnnivs(), ...state.ddays.map(d => ({ title: d.title, date: d.date }))];
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.insertAdjacentHTML('beforeend', `<div class="cal-cell empty"></div>`);
+      }
+      let recCount = 0, planCount = 0;
+      for (let d = 1; d <= lastDate; d++) {
+        const ymd = `${curYear}-${String(curMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const rec = state.records.find(r => r.date === ymd);
+        const plan = state.courses.find(c => c.status === 'planned' && c.date <= ymd && (c.endDate || c.date) >= ymd);
+        const anniv = annivs.find(a => a.date === ymd);
+        if (rec) recCount++;
+        if (plan) planCount++;
+        const cls = ['cal-cell'];
+        if (ymd === todayYMD) cls.push('today');
+        if (rec && rec.photoKey && photoCache[rec.photoKey]) {
+          cls.push('has-photo');
+          if (state.settings.fitMode === 'contain') cls.push('fit');
+        } else if (plan) cls.push('planned');
+        const imgHtml = (rec && rec.photoKey && photoCache[rec.photoKey]) ? `<img src="${photoCache[rec.photoKey]}" alt="" />` : '';
+        const badgeHtml = (!imgHtml && plan) ? `<span class="cal-badge">${plan.region || '예정'}</span>` : '';
+        const annivHtml = anniv ? `<span class="cal-dot-anniv">${anniv.title}</span>` : '';
+        const cell = document.createElement('div');
+        cell.className = cls.join(' ');
+        cell.innerHTML = `${imgHtml}<span class="cal-num">${d}</span>${badgeHtml || annivHtml}`;
+        cell.onclick = () => openRecordModal(ymd, rec ? rec.id : null);
+        grid.appendChild(cell);
+      }
+      document.getElementById('calSummaryText').textContent = `기록 ${recCount}건 · 예정 ${planCount}일`;
+    }
+
+    function renderMonthRecords() {
+      const prefix = `${curYear}-${String(curMonth+1).padStart(2,'0')}`;
+      const list = state.records.filter(r => r.date.startsWith(prefix)).sort((a,b) => b.date.localeCompare(a.date));
+      const el = document.getElementById('monthRecordList');
+      if (!list.length) {
+        el.innerHTML = `<div class="muted small" style="padding:12px 0; text-align:center;">아직 기록이 없어요. 날짜를 눌러 첫 사진을 남겨보세요!</div>`;
+        return;
+      }
+      el.innerHTML = list.map(r => {
+        const thumb = (r.photoKey && photoCache[r.photoKey])
+          ? `<img class="rec-thumb" src="${photoCache[r.photoKey]}" />`
+          : `<div class="rec-thumb">📷</div>`;
+        return `<div class="rec-item" onclick="openRecordModal('${r.date}','${r.id}')">
+          ${thumb}
+          <div style="flex:1; min-width:0;">
+            <div class="row"><strong style="font-size:14px;">${r.title || '데이트 기록'}</strong><span class="small muted">${r.date.slice(5)}</span></div>
+            <div class="muted small" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${r.note || ''}</div>
+            <div class="row" style="justify-content:flex-start; gap:4px; margin-top:3px;">
+              ${r.rating ? `<span class="chip amber">★ ${r.rating}</span>` : ''}
+              ${r.revisit ? `<span class="chip">또갈집</span>` : ''}
+              ${(r.tags||[]).map(t => `<span class="chip gray">#${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // Calendar Controls + Swipe
+    document.getElementById('prevMonthBtn').onclick = () => { if (--curMonth < 0) { curMonth = 11; curYear--; } renderCalendar(); renderMonthRecords(); };
+    document.getElementById('nextMonthBtn').onclick = () => { if (++curMonth > 11) { curMonth = 0; curYear++; } renderCalendar(); renderMonthRecords(); };
+    document.getElementById('todayBtn').onclick = () => { const n = new Date(); curYear = n.getFullYear(); curMonth = n.getMonth(); renderCalendar(); renderMonthRecords(); };
+    document.getElementById('fitToggleBtn').onclick = () => { state.settings.fitMode = state.settings.fitMode === 'contain' ? 'cover' : 'contain'; saveState(); renderCalendar(); };
+    let touchX = 0;
+    document.getElementById('calGrid').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    document.getElementById('calGrid').addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0) { if (++curMonth > 11) { curMonth = 0; curYear++; } }
+        else { if (--curMonth < 0) { curMonth = 11; curYear--; } }
+        renderCalendar(); renderMonthRecords();
+      }
+    }, { passive: true });
+
+    // ---- Modal Helpers ----
+    function showModal(html) {
+      const root = document.getElementById('modalRoot');
+      root.innerHTML = `<div class="modal">${html}</div>`;
+      root.classList.remove('hidden');
+      root.onclick = (e) => { if (e.target === root) closeModal(); };
+    }
+    function closeModal() { document.getElementById('modalRoot').classList.add('hidden'); }
+
+    // Record Add/Edit Modal
+    document.getElementById('addRecordBtn').onclick = () => openRecordModal(toYMD(new Date()), null);
+    window.openRecordModal = function(dateYMD, recId) {
+      const rec = recId ? state.records.find(r => r.id === recId) : null;
+      const preview = (rec && rec.photoKey && photoCache[rec.photoKey]) ? photoCache[rec.photoKey] : '';
+      showModal(`
+        <div class="row" style="margin-bottom:10px;"><strong>${rec ? '기록 수정' : '새 기록 추가'}</strong><button class="btn ghost sm" onclick="closeModal()">닫기</button></div>
+        <div class="field"><label>날짜</label><input type="date" id="rmDate" value="${rec ? rec.date : dateYMD}" /></div>
+        <div class="field"><label>제목</label><input id="rmTitle" value="${rec ? (rec.title||'') : ''}" placeholder="예: 성수 카페 투어" /></div>
+        <div class="field"><label>사진 (자동 용량 최적화 · IndexedDB 저장)</label>
+          <input type="file" id="rmPhoto" accept="image/*" />
+          ${preview ? `<img id="rmPrev" src="${preview}" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-top:6px;" />` : `<img id="rmPrev" class="hidden" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-top:6px;" />`}
+        </div>
+        <div class="field"><label>메모</label><textarea id="rmNote" rows="2">${rec ? (rec.note||'') : ''}</textarea></div>
+        <div class="row" style="gap:8px; margin-bottom:10px;">
+          <div class="field" style="flex:1; margin:0;"><label>별점</label>
+            <select id="rmRating">
+              <option value="5" ${(!rec || rec.rating==5)?'selected':''}>★★★★★ (5)</option>
+              <option value="4" ${(rec && rec.rating==4)?'selected':''}>★★★★ (4)</option>
+              <option value="3" ${(rec && rec.rating==3)?'selected':''}>★★★ (3)</option>
+              <option value="2" ${(rec && rec.rating==2)?'selected':''}>★★ (2)</option>
+              <option value="1" ${(rec && rec.rating==1)?'selected':''}>★ (1)</option>
+            </select>
+          </div>
+          <label class="small" style="display:flex; align-items:center; gap:5px; margin-top:16px;">
+            <input type="checkbox" id="rmRevisit" ${(rec && rec.revisit)?'checked':''} /> 또갈집
+          </label>
+        </div>
+        <div class="field"><label>태그 (쉼표 구분)</label><input id="rmTags" value="${rec ? (rec.tags||[]).join(', ') : ''}" placeholder="카페, 야경, 사진" /></div>
+        <div class="row" style="gap:8px;">
+          ${rec ? `<button class="btn ghost" id="rmDeleteBtn" style="color:#dc2626;">삭제</button>` : ''}
+          <button class="btn" id="rmSaveBtn" style="flex:1;">저장</button>
+        </div>
+      `);
+      let pendingPhoto = null;
+      document.getElementById('rmPhoto').onchange = async (e) => {
+        if (!e.target.files[0]) return;
+        pendingPhoto = await resizeImage(e.target.files[0]);
+        const p = document.getElementById('rmPrev'); p.src = pendingPhoto; p.classList.remove('hidden');
+      };
+      document.getElementById('rmSaveBtn').onclick = async () => {
+        let photoKey = rec ? rec.photoKey : null;
+        if (pendingPhoto) {
+          photoKey = photoKey || uid('ph');
+          await idbPut(photoKey, pendingPhoto);
+          photoCache[photoKey] = pendingPhoto;
+        }
+        const obj = {
+          id: rec ? rec.id : uid('rec'),
+          date: document.getElementById('rmDate').value,
+          title: document.getElementById('rmTitle').value.trim() || '데이트 기록',
+          note: document.getElementById('rmNote').value.trim(),
+          rating: Number(document.getElementById('rmRating').value),
+          revisit: document.getElementById('rmRevisit').checked,
+          tags: document.getElementById('rmTags').value.split(',').map(s => s.trim()).filter(Boolean),
+          photoKey
+        };
+        if (rec) state.records = state.records.map(r => r.id === rec.id ? obj : r);
+        else state.records.push(obj);
+        saveState(); closeModal(); renderCalendar(); renderMonthRecords(); toast('저장했어요');
+      };
+      if (rec) {
+        document.getElementById('rmDeleteBtn').onclick = () => {
+          state.records = state.records.filter(r => r.id !== rec.id);
+          saveState(); closeModal(); renderCalendar(); renderMonthRecords(); toast('삭제했어요');
+        };
+      }
+    };
+
+    // ---- Monthly Recap PNG Generator ----
+    document.getElementById('openRecapBtn').onclick = () => {
+      const ym = `${curYear}-${String(curMonth+1).padStart(2,'0')}`;
+      const savedComment = state.recapComments[ym] || '';
+      let qIdx = 0;
+      showModal(`
+        <div class="row" style="margin-bottom:8px;"><strong>${curYear}년 ${curMonth+1}월 결산 이미지</strong><button class="btn ghost sm" onclick="closeModal()">닫기</button></div>
+        <div class="row" style="gap:6px; margin-bottom:8px;">
+          <select id="rcTheme" style="flex:1; padding:7px; border-radius:9px; border:1px solid var(--line);">
+            <option value="cream">크림 테마</option>
+            <option value="rose">로즈 테마</option>
+            <option value="dark">다크 테마</option>
+          </select>
+          <select id="rcRatio" style="flex:1; padding:7px; border-radius:9px; border:1px solid var(--line);">
+            <option value="3:4">피드 (3:4)</option>
+            <option value="9:16">스토리 (9:16)</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="row"><label id="rcQLabel" style="margin:0;">${state.recapQuestions[qIdx]}</label><button class="btn ghost sm" id="rcNextQBtn">다른 질문</button></div>
+          <input id="rcComment" value="${savedComment}" placeholder="이번 달 한줄 결산을 남겨보세요" style="margin-top:4px;" />
+        </div>
+        <canvas id="rcCanvas" class="hidden"></canvas>
+        <img id="rcImg" class="recap-preview" alt="결산 미리보기" />
+        <div class="row" style="gap:8px;">
+          <button class="btn" id="rcShareBtn" style="flex:1;">사진 저장 / 공유</button>
+        </div>
+        <div class="muted small" style="text-align:center; margin-top:6px;">아이폰에서는 위 이미지를 길게 눌러 ‘사진에 저장’도 가능합니다.</div>
+      `);
+      async function drawRecap() {
+        const theme = document.getElementById('rcTheme').value;
+        const ratio = document.getElementById('rcRatio').value;
+        const comment = document.getElementById('rcComment').value;
+        state.recapComments[ym] = comment; saveState();
+        const W = 1080, H = ratio === '9:16' ? 1920 : 1440;
+        const c = document.getElementById('rcCanvas'); c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        const bg = theme === 'dark' ? '#1f1b1b' : theme === 'rose' ? '#fff0f2' : '#fff9f5';
+        const fg = theme === 'dark' ? '#fff' : '#2d2424';
+        const sub = theme === 'dark' ? '#c8baba' : '#7f6f6f';
+        const cellBg = theme === 'dark' ? '#2e2727' : '#ffffff';
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#e86f68'; ctx.font = 'bold 34px sans-serif';
+        ctx.fillText('오늘도우리', 64, 92);
+        ctx.fillStyle = fg; ctx.font = 'bold 64px sans-serif';
+        ctx.fillText(`${curYear}년 ${curMonth+1}월 결산`, 64, 174);
+
+        const padX = 64, topY = 230, gap = 12;
+        const cw = (W - padX*2 - gap*6) / 7;
+        const ch = cw * 0.92;
+        const first = new Date(curYear, curMonth, 1).getDay();
+        const last = new Date(curYear, curMonth + 1, 0).getDate();
+        let recCnt = 0;
+        for (let d = 1; d <= last; d++) {
+          const idx = first + d - 1;
+          const col = idx % 7, row = Math.floor(idx / 7);
+          const x = padX + col * (cw + gap), y = topY + row * (ch + gap);
+          const ymd = `${ym}-${String(d).padStart(2,'0')}`;
+          const rec = state.records.find(r => r.date === ymd);
+          ctx.fillStyle = cellBg;
+          ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 14); ctx.fill();
+          if (rec) {
+            recCnt++;
+            if (rec.photoKey && photoCache[rec.photoKey]) {
+              const img = new Image(); img.src = photoCache[rec.photoKey];
+              await new Promise(r => img.complete ? r() : img.onload = r);
+              ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 14); ctx.clip();
+              ctx.drawImage(img, x, y, cw, ch); ctx.restore();
+            }
+          }
+          ctx.fillStyle = (rec && rec.photoKey) ? '#fff' : fg;
+          ctx.font = 'bold 24px sans-serif';
+          ctx.fillText(String(d), x + 12, y + 32);
+        }
+        const footY = topY + Math.ceil((first + last) / 7) * (ch + gap) + 70;
+        ctx.fillStyle = fg; ctx.font = 'bold 34px sans-serif';
+        ctx.fillText(`기록한 날 ${recCnt}일`, 64, footY);
+        ctx.fillStyle = sub; ctx.font = '32px sans-serif';
+        ctx.fillText(comment || '함께한 소중한 한 달의 기록', 64, footY + 64);
+        document.getElementById('rcImg').src = c.toDataURL('image/png');
+      }
+      document.getElementById('rcTheme').onchange = drawRecap;
+      document.getElementById('rcRatio').onchange = drawRecap;
+      document.getElementById('rcComment').oninput = drawRecap;
+      document.getElementById('rcNextQBtn').onclick = () => {
+        qIdx = (qIdx + 1) % state.recapQuestions.length;
+        document.getElementById('rcQLabel').textContent = state.recapQuestions[qIdx];
+      };
+      document.getElementById('rcShareBtn').onclick = async () => {
+        const c = document.getElementById('rcCanvas');
+        c.toBlob(async (blob) => {
+          const file = new File([blob], `oneul-uri-${ym}.png`, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: `오늘도우리 ${ym} 결산` });
+          } else {
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `oneul-uri-${ym}.png`; a.click();
+          }
+        });
+      };
+      drawRecap();
+    };
+
+    // ---- Places & Courses ----
+    document.getElementById('placeSegPlanned').onclick = () => { placeTab = 'planned'; renderPlaces(); };
+    document.getElementById('placeSegDone').onclick = () => { placeTab = 'done'; renderPlaces(); };
+    document.getElementById('toggleMapBtn').onclick = () => { document.getElementById('koreaMapCard').classList.toggle('hidden'); renderMapPins(); };
+
+    function renderMapPins() {
+      const g = document.getElementById('mapPins');
+      g.innerHTML = state.courses.map(c => {
+        const pt = REGION_COORDS[c.region] || [130, 140];
+        const color = c.status === 'done' ? '#e86f68' : '#f59e0b';
+        return `<g style="cursor:pointer;" onclick="openCourse('${c.id}')">
+          <circle cx="${pt[0]}" cy="${pt[1]}" r="8" fill="${color}" stroke="#fff" stroke-width="2" />
+          <text x="${pt[0]}" y="${pt[1]+19}" text-anchor="middle" font-size="10" font-weight="700" fill="#2d2424">${c.region || ''}</text>
+        </g>`;
+      }).join('');
+    }
+
+    function renderWishes() {
+      document.getElementById('wishCountText').textContent = state.wishes.length;
+      const el = document.getElementById('wishList');
+      el.innerHTML = state.wishes.map(w => `
+        <div class="row" style="padding:6px 0; border-bottom:1px solid var(--line);">
+          <div style="font-size:13px;"><span class="chip gray">${w.cat}</span> ${w.text}</div>
+          <div class="row" style="gap:4px;">
+            <button class="btn secondary sm" onclick="wishToCourse('${w.id}')">코스로</button>
+            <button class="btn ghost sm" onclick="delWish('${w.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('addWishBtn').onclick = () => {
+      const text = document.getElementById('wishInput').value.trim();
+      if (!text) return;
+      state.wishes.push({ id: uid('w'), cat: document.getElementById('wishCat').value, text });
+      document.getElementById('wishInput').value = '';
+      saveState(); renderWishes();
+    };
+    window.delWish = (id) => { state.wishes = state.wishes.filter(w => w.id !== id); saveState(); renderWishes(); };
+    window.wishToCourse = (id) => {
+      const w = state.wishes.find(x => x.id === id); if (!w) return;
+      const c = { id: uid('c'), title: w.text, type: '당일치기', region: '서울', date: toYMD(new Date()), status: 'planned', memo: '', timeline: [], budget: [], pack: [], lodgings: [], vouchers: [] };
+      state.courses.unshift(c); state.wishes = state.wishes.filter(x => x.id !== id);
+      saveState(); renderWishes(); renderPlaces(); toast('갈 곳 코스로 옮겼어요');
+    };
+
+    function renderPlaces() {
+      document.getElementById('placesListView').classList.toggle('hidden', !!activeCourseId);
+      document.getElementById('courseDetailView').classList.toggle('hidden', !activeCourseId);
+      if (activeCourseId) { renderCourseDetail(); return; }
+      document.getElementById('placeSegPlanned').classList.toggle('active', placeTab === 'planned');
+      document.getElementById('placeSegDone').classList.toggle('active', placeTab === 'done');
+      document.getElementById('wishAccordion').classList.toggle('hidden', placeTab !== 'planned');
+      renderWishes(); renderMapPins();
+
+      const list = state.courses.filter(c => c.status === placeTab);
+      const el = document.getElementById('courseListContainer');
+      if (!list.length) {
+        el.innerHTML = `<div class="card muted small" style="text-align:center;">등록된 코스가 없어요.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(c => {
+        const discountCnt = (c.status === 'planned') ? (c.timeline||[]).filter(t => t.discount).length : 0;
+        const totalBudget = (c.budget||[]).reduce((s, b) => s + Math.max(0, b.price - (b.discType === 'pct' ? Math.round(b.price * b.discVal / 100) : (b.discVal||0))), 0);
+        return `<div class="card course-card" onclick="openCourse('${c.id}')">
+          <div class="row">
+            <div class="row" style="gap:4px;"><span class="chip">${c.type}</span><span class="chip gray">${c.region || '미정'}</span></div>
+            <span class="small muted">${c.date || ''}</span>
+          </div>
+          <div style="font-weight:800; font-size:16px; margin:6px 0 4px;">${c.title}</div>
+          <div class="muted small">일정 ${(c.timeline||[]).length}개 · 예산 ${fmtWon(totalBudget)}</div>
+          ${discountCnt ? `<div class="discount-box">💡 예약·할인 꿀팁 ${discountCnt}건 있음</div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    document.getElementById('addCourseBtn').onclick = () => {
+      showModal(`
+        <div class="row" style="margin-bottom:10px;"><strong>새 코스 추가</strong><button class="btn ghost sm" onclick="closeModal()">닫기</button></div>
+        <div class="field"><label>코스 이름</label><input id="ncTitle" placeholder="예: 부산 1박 2일" /></div>
+        <div class="row" style="gap:8px;">
+          <div class="field" style="flex:1;"><label>유형</label><select id="ncType"><option value="여행">여행</option><option value="당일치기">당일치기</option><option value="맛집·카페">맛집·카페</option></select></div>
+          <div class="field" style="flex:1;"><label>지역</label><input id="ncRegion" value="서울" /></div>
+        </div>
+        <div class="field"><label>날짜</label><input type="date" id="ncDate" value="${toYMD(new Date())}" /></div>
+        <button class="btn" id="ncSaveBtn" style="width:100%;">추가하기</button>
+      `);
+      document.getElementById('ncSaveBtn').onclick = () => {
+        const title = document.getElementById('ncTitle').value.trim(); if (!title) return;
+        state.courses.unshift({
+          id: uid('c'), title, type: document.getElementById('ncType').value,
+          region: document.getElementById('ncRegion').value.trim(), date: document.getElementById('ncDate').value,
+          status: placeTab, memo: '', timeline: [], budget: [], pack: [], lodgings: [], vouchers: []
+        });
+        saveState(); closeModal(); renderPlaces();
+      };
+    };
+
+    window.openCourse = (id) => { activeCourseId = id; activeCourseSub = 'timeline'; renderPlaces(); };
+    document.getElementById('backToPlacesBtn').onclick = () => { activeCourseId = null; renderPlaces(); };
+    document.querySelectorAll('#cdSubTabs button').forEach(b => {
+      b.onclick = () => { activeCourseSub = b.dataset.sub; renderCourseDetail(); };
+    });
+
+    function renderCourseDetail() {
+      const c = state.courses.find(x => x.id === activeCourseId); if (!c) return;
+      document.getElementById('cdTypeChip').textContent = c.type;
+      document.getElementById('cdRegionChip').textContent = c.region || '지역';
+      document.getElementById('cdTitle').textContent = c.title;
+      document.getElementById('cdDate').textContent = `${c.date || ''}${c.endDate && c.endDate !== c.date ? ' ~ ' + c.endDate : ''}`;
+      document.getElementById('toggleCourseStatusBtn').textContent = c.status === 'planned' ? '갔던 곳으로 완료' : '갈 곳으로 되돌리기';
+      const vBtn = document.getElementById('quickVoucherBtn');
+      const vCnt = (c.vouchers||[]).length;
+      vBtn.classList.toggle('hidden', vCnt === 0);
+      vBtn.textContent = `🎫 ${vCnt}`;
+      vBtn.onclick = () => { activeCourseSub = 'memo'; renderCourseDetail(); };
+
+      document.querySelectorAll('#cdSubTabs button').forEach(b => b.classList.toggle('active', b.dataset.sub === activeCourseSub));
+      ['timeline','budget','pack','memo'].forEach(k => document.getElementById('cdPanel-' + k).classList.toggle('hidden', k !== activeCourseSub));
+
+      // Timeline
+      document.getElementById('cdTimelineList').innerHTML = (c.timeline||[]).length ? c.timeline.map(t => `
+        <div class="tl-item">
+          <div class="tl-time">${t.day}<br><span class="muted">${t.time}</span></div>
+          <div style="flex:1;">
+            <div class="row">
+              <strong style="font-size:14px; ${t.done?'text-decoration:line-through; color:#999;':''}">${t.place}</strong>
+              <div class="row" style="gap:4px;">
+                <button class="btn ghost sm" onclick="openMap('${t.place.replace(/'/g,"")}')">지도</button>
+                <button class="btn secondary sm" onclick="toggleTlDone('${t.id}')">${t.done?'취소':'체크'}</button>
+              </div>
+            </div>
+            ${t.note ? `<div class="muted small">${t.note}</div>` : ''}
+            ${(c.status === 'planned' && t.discount) ? `<div class="discount-box">💡 ${t.discount}</div>` : ''}
+          </div>
+        </div>
+      `).join('') : `<div class="muted small">등록된 일정이 없어요.</div>`;
+
+      // Budget
+      const origSum = (c.budget||[]).reduce((s,b) => s + Number(b.price||0), 0);
+      const discSum = (c.budget||[]).reduce((s,b) => s + (b.discType==='pct' ? Math.round(b.price * b.discVal / 100) : Number(b.discVal||0)), 0);
+      document.getElementById('cdBudgetSummary').innerHTML = `
+        <div class="row" style="background:var(--soft); padding:10px 12px; border-radius:12px;">
+          <div><div class="muted small">최종 예상</div><strong style="font-size:18px; color:var(--primary-dark);">${fmtWon(origSum - discSum)}</strong></div>
+          ${discSum > 0 ? `<div class="chip amber">절약 -${fmtWon(discSum)}</div>` : ''}
+        </div>
+      `;
+      document.getElementById('cdBudgetList').innerHTML = (c.budget||[]).map(b => {
+        const d = b.discType==='pct' ? Math.round(b.price * b.discVal / 100) : Number(b.discVal||0);
+        return `<div class="row" style="padding:8px 0; border-bottom:1px solid var(--line);">
+          <div><div style="font-size:14px; font-weight:600;">${b.item}</div>${d>0?`<div class="small muted">정가 ${fmtWon(b.price)} · 할인 -${fmtWon(d)}</div>`:''}</div>
+          <div class="row" style="gap:6px;"><strong>${fmtWon(b.price - d)}</strong><button class="btn ghost sm" onclick="delBudget('${b.id}')">✕</button></div>
+        </div>`;
+      }).join('');
+
+      // Pack
+      const pack = c.pack || [];
+      const doneCnt = pack.filter(p => p.done).length;
+      document.getElementById('packProgress').style.width = pack.length ? Math.round(doneCnt / pack.length * 100) + '%' : '0%';
+      document.getElementById('packProgressText').textContent = `${doneCnt}/${pack.length} 완료`;
+      document.getElementById('cdPackList').innerHTML = pack.map(p => `
+        <div class="row" style="padding:7px 0; border-bottom:1px solid var(--line);">
+          <label style="display:flex; align-items:center; gap:8px; font-size:14px; ${p.done?'text-decoration:line-through;color:#999;':''}">
+            <input type="checkbox" ${p.done?'checked':''} onchange="togglePack('${p.id}')" /> ${p.text}
+          </label>
+          <button class="btn ghost sm" onclick="delPack('${p.id}')">✕</button>
+        </div>
+      `).join('');
+
+      // Memo & Vouchers & Lodgings
+      document.getElementById('lodgingSection').classList.toggle('hidden', c.type !== '여행');
+      document.getElementById('cdVoucherList').innerHTML = (c.vouchers||[]).length ? c.vouchers.map(v => `
+        <div class="row" style="padding:7px 0; border-bottom:1px solid var(--line);">
+          <div><strong style="font-size:13px;">${v.title}</strong><div class="muted small">${v.code || ''}</div></div>
+          <div class="row" style="gap:4px;">
+            ${v.code ? `<button class="btn secondary sm" onclick="copyText('${v.code}')">복사</button>` : ''}
+            <button class="btn ghost sm" onclick="delVoucher('${v.id}')">✕</button>
+          </div>
+        </div>
+      `).join('') : `<div class="muted small">예약번호나 바우처를 저장해 두세요.</div>`;
+
+      document.getElementById('cdLodgingList').innerHTML = (c.lodgings||[]).map(l => `
+        <div class="row" style="padding:7px 0; border-bottom:1px solid var(--line);">
+          <div><strong style="font-size:13px;">${l.selected?'⭐ ':''}${l.name}</strong><div class="muted small">${l.note||''}</div></div>
+          <div class="row" style="gap:4px;">
+            <button class="btn ghost sm" onclick="openMap('${l.name}')">지도</button>
+            <button class="btn secondary sm" onclick="selectLodging('${l.id}')">${l.selected?'선택됨':'선택'}</button>
+          </div>
+        </div>
+      `).join('');
+      const memoEl = document.getElementById('cdMemoInput');
+      memoEl.value = c.memo || '';
+      memoEl.oninput = () => { c.memo = memoEl.value; saveState(); };
+    }
+
+    document.getElementById('deleteCourseBtn').onclick = () => {
+      state.courses = state.courses.filter(x => x.id !== activeCourseId);
+      activeCourseId = null; saveState(); renderPlaces(); toast('코스를 삭제했어요');
+    };
+    document.getElementById('toggleCourseStatusBtn').onclick = () => {
+      const c = state.courses.find(x => x.id === activeCourseId); if (!c) return;
+      if (c.status === 'planned') {
+        showModal(`
+          <div class="row" style="margin-bottom:8px;"><strong>다녀온 추억 남기기</strong><button class="btn ghost sm" onclick="closeModal()">닫기</button></div>
+          <div class="muted small" style="margin-bottom:8px;">완료 처리하면 캘린더에 자동 기록되고 할인 팁은 숨겨져요.</div>
+          <div class="field"><label>대표 한줄평</label><input id="cmNote" value="${c.title} 완료!" /></div>
+          <div class="field"><label>별점</label><select id="cmRate"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option></select></div>
+          <label class="small" style="display:flex; align-items:center; gap:5px; margin-bottom:12px;"><input type="checkbox" id="cmRevisit" checked /> 또갈집 표시</label>
+          <button class="btn" id="cmConfirmBtn" style="width:100%;">완료로 옮기기</button>
+        `);
+        document.getElementById('cmConfirmBtn').onclick = () => {
+          c.status = 'done';
+          state.records.push({
+            id: uid('rec'), date: c.date || toYMD(new Date()), title: c.title,
+            note: document.getElementById('cmNote').value, rating: Number(document.getElementById('cmRate').value),
+            revisit: document.getElementById('cmRevisit').checked, tags: [c.region || '데이트'], photoKey: null
+          });
+          saveState(); closeModal(); renderCourseDetail(); toast('갔던 곳으로 옮기고 캘린더에 기록했어요');
+        };
+      } else { c.status = 'planned'; saveState(); renderCourseDetail(); }
+    };
+    document.getElementById('addTimelineBtn').onclick = () => {
+      const c = state.courses.find(x => x.id === activeCourseId); if (!c) return;
+      showModal(`
+        <strong>일정 추가</strong>
+        <div class="row" style="gap:6px; margin-top:8px;"><input id="atDay" value="1일차" placeholder="일차" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:9px;"/><input id="atTime" value="14:00" placeholder="시간" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:9px;"/></div>
+        <div class="field" style="margin-top:8px;"><label>장소</label><input id="atPlace" /></div>
+        <div class="field"><label>메모</label><input id="atNote" /></div>
+        <div class="field"><label>할인 팁 (갈 곳일 때만 표시)</label><input id="atDisc" /></div>
+        <button class="btn" id="atSave" style="width:100%;">추가</button>
+      `);
+      document.getElementById('atSave').onclick = () => {
+        c.timeline.push({ id: uid('t'), day: document.getElementById('atDay').value, time: document.getElementById('atTime').value, place: document.getElementById('atPlace').value, note: document.getElementById('atNote').value, discount: document.getElementById('atDisc').value, done: false });
+        saveState(); closeModal(); renderCourseDetail();
+      };
+    };
+    window.toggleTlDone = (id) => { const c = state.courses.find(x => x.id === activeCourseId); const t = c.timeline.find(x => x.id === id); t.done = !t.done; saveState(); renderCourseDetail(); };
+    document.getElementById('addBudgetBtn').onclick = () => {
+      const c = state.courses.find(x => x.id === activeCourseId); if (!c) return;
+      showModal(`
+        <strong>예산 항목 추가</strong>
+        <div class="field" style="margin-top:8px;"><label>항목</label><input id="abItem" /></div>
+        <div class="field"><label>정가 (원)</label><input type="number" id="abPrice" value="30000" /></div>
+        <div class="row" style="gap:6px; margin-bottom:10px;">
+          <select id="abType" style="padding:8px;border:1px solid var(--line);border-radius:9px;"><option value="amt">할인(원)</option><option value="pct">할인(%)</option></select>
+          <input type="number" id="abVal" value="0" style="flex:1;padding:8px;border:1px solid var(--line);border-radius:9px;" />
+        </div>
+        <button class="btn" id="abSave" style="width:100%;">추가</button>
+      `);
+      document.getElementById('abSave').onclick = () => {
+        c.budget.push({ id: uid('b'), item: document.getElementById('abItem').value || '항목', price: Number(document.getElementById('abPrice').value||0), discType: document.getElementById('abType').value, discVal: Number(document.getElementById('abVal').value||0) });
+        saveState(); closeModal(); renderCourseDetail();
+      };
+    };
+    window.delBudget = (id) => { const c = state.courses.find(x => x.id === activeCourseId); c.budget = c.budget.filter(x => x.id !== id); saveState(); renderCourseDetail(); };
+    document.getElementById('addPackBtn').onclick = () => {
+      const c = state.courses.find(x => x.id === activeCourseId); if (!c) return;
+      const t = prompt('준비물을 입력하세요'); if (!t) return;
+      c.pack.push({ id: uid('p'), text: t, done: false }); saveState(); renderCourseDetail();
+    };
+    document.getElementById('packPresetBtn').onclick = () => {
+      const c = state.courses.find(x => x.id === activeCourseId); if (!c) return;
+      ['보조배터리','충전기','우산','상비약'].forEach(t => { if (!c.pack.some(p => p.text === t)) c.pack.push({ id: uid('p'), text: t, done: false }); });
+      saveState(); renderCourseDetail();
+    };
+    window.togglePack = (id) => { const c = state.courses.find(x => x.id === activeCourseId); const p = c.pack.find(x => x.id === id); p.done = !p.done; saveState(); renderCourseDetail(); };
+    window.delPack = (id) => { const c = state.courses.find(x => x.id === activeCourseId); c.pack = c.pack.filter(x => x.id !== id); saveState(); renderCourseDetail(); };
+    document.getElementById('addVoucherBtn').onclick = () => {
+      const c = state.courses.find(x => x.id === activeCourseId); if (!c) return;
+      const title = prompt('예약명 (예: KTX 승차권)'); if (!title) return;
+      const code = prompt('예약번호 / 메모 (선택)') || '';
+      c.vouchers.push({ id: uid('v'), title, code }); saveState(); renderCourseDetail();
+    };
+    window.delVoucher = (id) => { const c = state.courses.find(x => x.id === activeCourseId); c.vouchers = c.vouchers.filter(x => x.id !== id); saveState(); renderCourseDetail(); };
+    window.copyText = (t) => { navigator.clipboard.writeText(t); toast('복사했어요'); };
+    window.selectLodging = (id) => { const c = state.courses.find(x => x.id === activeCourseId); c.lodgings.forEach(l => l.selected = (l.id === id)); saveState(); renderCourseDetail(); };
+    document.getElementById('addLodgingBtn').onclick = () => {
+      const c = state.courses.find(x => x.id === activeCourseId); if (!c) return;
+      const name = prompt('숙소 이름'); if (!name) return;
+      c.lodgings.push({ id: uid('l'), name, note: '', selected: false }); saveState(); renderCourseDetail();
+    };
+    document.getElementById('registerDdayFromCourseBtn').onclick = () => {
+      const c = state.courses.find(x => x.id === activeCourseId); if (!c) return;
+      state.ddays.push({ id: uid('dd'), title: c.title, date: c.date || toYMD(new Date()), star: false, repeat: false });
+      saveState(); toast('디데이에 등록했어요');
+    };
+
+    // ---- D-Day Tab ----
+    function renderDdays() {
+      document.getElementById('startDateInput').value = state.settings.startDate || '';
+      document.getElementById('countFromOneChk').checked = !!state.settings.countFromOne;
+      document.getElementById('loveDaysBadge').textContent = state.settings.startDate ? diffDays(state.settings.startDate, state.settings.countFromOne) : '-';
+
+      const auto = getAutoAnnivs().filter(a => a.date >= toYMD(new Date())).slice(0, 4);
+      document.getElementById('autoAnnivList').innerHTML = auto.map(a => `
+        <div class="row" style="padding:5px 0; border-bottom:1px solid var(--line); font-size:13px;">
+          <span>${a.title} (${a.date})</span><strong>${diffDays(a.date)}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('ddayList').innerHTML = state.ddays.map(d => `
+        <div class="row" style="padding:8px 0; border-bottom:1px solid var(--line);">
+          <div><strong style="font-size:14px;">${d.star?'⭐ ':''}${d.title}</strong><div class="muted small">${d.date}${d.repeat?' · 매년 반복':''}</div></div>
+          <div class="row" style="gap:6px;">
+            <span class="chip">${diffDays(d.date)}</span>
+            <button class="btn ghost sm" onclick="starDday('${d.id}')">★</button>
+            <button class="btn ghost sm" onclick="delDday('${d.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      const regions = new Set(state.courses.filter(c => c.status === 'done').map(c => c.region).filter(Boolean)).size;
+      const yearSpend = state.courses.reduce((s, c) => s + (c.budget||[]).reduce((bs,b) => bs + b.price - (b.discType==='pct'?Math.round(b.price*b.discVal/100):(b.discVal||0)), 0), 0);
+      document.getElementById('summaryLine').textContent = `기록한 날 ${state.records.length}일 · 다녀온 지역 ${regions}곳 · 누적 예산 ${fmtWon(yearSpend)}`;
+    }
+    document.getElementById('startDateInput').onchange = (e) => { state.settings.startDate = e.target.value; saveState(); renderDdays(); };
+    document.getElementById('countFromOneChk').onchange = (e) => { state.settings.countFromOne = e.target.checked; saveState(); renderDdays(); };
+    document.getElementById('addDdayBtn').onclick = () => {
+      const title = prompt('디데이 제목'); if (!title) return;
+      const date = prompt('날짜 (YYYY-MM-DD)', toYMD(new Date())); if (!date) return;
+      state.ddays.push({ id: uid('dd'), title, date, star: false, repeat: false }); saveState(); renderDdays();
+    };
+    window.starDday = (id) => { state.ddays.forEach(d => d.star = (d.id === id)); saveState(); renderDdays(); };
+    window.delDday = (id) => { state.ddays = state.ddays.filter(d => d.id !== id); saveState(); renderDdays(); };
+
+    // Scriptable & ICS
+    document.getElementById('copyScriptableBtn').onclick = () => {
+      const target = state.ddays.find(d => d.star) || state.ddays[0] || { title: '오늘도우리', date: state.settings.startDate };
+      const code = `// 오늘도우리 잠금화면 디데이 위젯 (Scriptable)\nconst TITLE = "${target.title}";\nconst TARGET = "${target.date}";\nconst now = new Date(); now.setHours(0,0,0,0);\nconst d = Math.round((new Date(TARGET+"T00:00:00") - now) / 86400000);\nconst label = d === 0 ? "D-DAY" : (d > 0 ? "D-" + d : "D+" + Math.abs(d));\nconst w = new ListWidget();\nw.addText("오늘도우리 · " + TITLE).font = Font.mediumSystemFont(12);\nw.addText(label).font = Font.boldSystemFont(24);\nif (config.runsInWidget) Script.setWidget(w); else w.presentAccessoryRectangular();\nScript.complete();`;
+      navigator.clipboard.writeText(code); toast('Scriptable 코드 복사 완료!');
+    };
+    document.getElementById('downloadIcsBtn').onclick = () => {
+      const target = state.ddays.find(d => d.star) || state.ddays[0]; if (!target) return;
+      const dt = target.date.replace(/-/g, '');
+      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//오늘도우리//KR\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:${dt}\r\nSUMMARY:${target.title}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'oneul-uri.ics'; a.click();
+    };
+
+    // Backup & Restore (with IndexedDB Photos)
+    function checkBackupReminder() {
+      const last = state.settings.lastBackupAt;
+      const old = !last || (Date.now() - last > 30 * 86400000);
+      document.getElementById('ddayBackupDot').classList.toggle('hidden', !old);
+      document.getElementById('backupWarnBadge').classList.toggle('hidden', !old);
+    }
+    document.getElementById('exportJsonBtn').onclick = async () => {
+      const media = await idbGetAll();
+      state.settings.lastBackupAt = Date.now(); saveState();
+      const payload = JSON.stringify({ state, media });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
+      a.download = `oneul-uri-backup-${toYMD(new Date())}.json`; a.click();
+      toast('백업 파일을 저장했어요');
+    };
+    document.getElementById('importJsonBtn').onclick = () => document.getElementById('importJsonFile').click();
+    document.getElementById('importJsonFile').onchange = (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          if (parsed.state) {
+            state = parsed.state; saveState();
+            if (parsed.media) { for (const [k, v] of Object.entries(parsed.media)) { await idbPut(k, v); photoCache[k] = v; } }
+          } else { state = parsed; saveState(); }
+          renderCalendar(); renderMonthRecords(); renderPlaces(); renderDdays();
+          toast('백업을 복원했어요');
+        } catch (err) { toast('백업 파일 형식이 올바르지 않아요'); }
+      };
+      r.readAsText(f);
+    };
+
+    // Global Search
+    document.getElementById('openSearchBtn').onclick = () => {
+      showModal(`
+        <div class="row" style="margin-bottom:8px;"><strong>통합 검색</strong><button class="btn ghost sm" onclick="closeModal()">닫기</button></div>
+        <input id="gsInput" placeholder="기록, 태그, 코스, 예약번호 검색..." style="width:100%; padding:9px; border:1px solid var(--line); border-radius:10px; margin-bottom:10px;" />
+        <div id="gsResults" class="muted small">검색어를 입력하세요.</div>
+      `);
+      document.getElementById('gsInput').oninput = (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        if (!q) { document.getElementById('gsResults').innerHTML = '검색어를 입력하세요.'; return; }
+        const recs = state.records.filter(r => (r.title+' '+r.note+' '+(r.tags||[]).join(' ')).toLowerCase().includes(q));
+        const cs = state.courses.filter(c => (c.title+' '+c.region+' '+c.memo+' '+(c.vouchers||[]).map(v=>v.title+v.code).join(' ')).toLowerCase().includes(q));
+        const html = [
+          ...recs.map(r => `<div class="rec-item" onclick="closeModal();openRecordModal('${r.date}','${r.id}')">📅 <b>${r.title}</b> <span class="muted small">${r.date}</span></div>`),
+          ...cs.map(c => `<div class="rec-item" onclick="closeModal();document.querySelector('[data-tab=places]').click();openCourse('${c.id}')">📍 <b>${c.title}</b> <span class="muted small">${c.region}</span></div>`)
+        ].join('');
+        document.getElementById('gsResults').innerHTML = html || '일치하는 결과가 없어요.';
+      };
+    };
+
+    // Init
+    checkBackupReminder();
+    renderCalendar();
+    renderMonthRecords();
+    hydratePhotos();
+  </script>
+</body>
+</html>
