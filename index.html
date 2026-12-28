@@ -8,7 +8,9 @@
   <meta name="apple-mobile-web-app-title" content="오늘도우리" />
   <meta name="theme-color" content="#fff6f2" />
   <title>오늘도우리</title>
-  <link id="appleIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <!-- 시안 1 풀블리드 아이콘 (같은 폴더에 icon.png 업로드) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png" />
+  <link rel="icon" type="image/png" href="icon.png" />
   <link id="manifestLink" rel="manifest" href="" />
   <style>
     :root {
@@ -51,7 +53,9 @@
       background: linear-gradient(135deg, #ffd6c9, #ff9f97);
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 15px; box-shadow: 0 2px 6px rgba(232,111,104,0.2);
+      overflow: hidden;
     }
+    .brand-dot img { width: 100%; height: 100%; object-fit: cover; }
     .icon-btn {
       border: 1px solid var(--line); background: #fff; color: var(--text);
       border-radius: 10px; padding: 6px 10px; font-size: 14px; cursor: pointer;
@@ -202,7 +206,7 @@
 <body>
   <header class="app-header">
     <div class="brand">
-      <span class="brand-dot">🧡</span>
+      <span class="brand-dot"><img src="icon.png" alt="" onerror="this.remove(); this.parentElement.textContent='🧡';" /></span>
       <span>오늘도우리</span>
     </div>
     <div class="row">
@@ -433,26 +437,20 @@
   <div id="toastEl" class="toast hidden"></div>
 
   <script>
-    // ---- PWA Setup ----
+    // ---- PWA Manifest Setup (icon.png 연결) ----
     (function setupPWA(){
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe7dc"/><stop offset="100%" stop-color="#ffc9be"/></linearGradient></defs>
-        <rect width="180" height="180" fill="url(#g)"/>
-        <rect x="38" y="42" width="104" height="98" rx="18" fill="#ffffff"/>
-        <rect x="38" y="42" width="104" height="24" rx="12" fill="#ffe1d6"/>
-        <rect x="58" y="32" width="10" height="22" rx="5" fill="#fff"/>
-        <rect x="112" y="32" width="10" height="22" rx="5" fill="#fff"/>
-        <circle cx="72" cy="96" r="14" fill="#ffe8dc" stroke="#7d5a50" stroke-width="2"/>
-        <circle cx="108" cy="96" r="14" fill="#ffe8dc" stroke="#7d5a50" stroke-width="2"/>
-        <path d="M90 73 C88 68 81 68 81 74 C81 79 90 84 90 84 C90 84 99 79 99 74 C99 68 92 68 90 73 Z" fill="#f16667"/>
-        <text x="90" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#7d5a50" font-family="sans-serif">♥ 12 ♥</text>
-      </svg>`;
-      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-      document.getElementById('appleIcon').href = iconUrl;
+      const absIcon = new URL('icon.png', location.href).href;
       const manifest = {
-        name: "오늘도우리", short_name: "오늘도우리", display: "standalone",
-        background_color: "#fff9f6", theme_color: "#fff6f2", start_url: ".",
-        icons: [{ src: iconUrl, sizes: "180x180", type: "image/svg+xml" }]
+        name: "오늘도우리",
+        short_name: "오늘도우리",
+        display: "standalone",
+        background_color: "#fff9f6",
+        theme_color: "#fff6f2",
+        start_url: ".",
+        icons: [
+          { src: absIcon, sizes: "180x180", type: "image/png" },
+          { src: absIcon, sizes: "512x512", type: "image/png" }
+        ]
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
       document.getElementById('manifestLink').href = URL.createObjectURL(blob);
@@ -606,7 +604,7 @@
     let placeTab = 'planned';
     let activeCourseId = null;
     let activeCourseSub = 'timeline';
-    let photoCache = {}; // id -> dataURL
+    let photoCache = {};
 
     function loadState() {
       try {
